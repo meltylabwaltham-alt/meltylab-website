@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<!--
+  MELTY LAB 官网 · index.html（文件名必须全小写）
+  ─────────────────────────────────────────────
+  ★ 预约网址、营业时间、休息日、社交媒体链接：改下面 SITE 里的内容就行。
+  ★ 照片：把照片上传到 GitHub 仓库（和这个文件放在一起），按顺序命名为
+          photo1.jpg、photo2.jpg、photo3.jpg……网页会自动按顺序轮播。
+          还没有照片时，会先显示拼豆图案。
+  ★ Logo：上传一张名为 logo.png 的图片，左上角和浏览器标签上就会显示。
+  ★ 文字（关于我们、常见问题等）：在下面的 HTML 里直接改。
+          class="zh" 是中文，class="en" 是英文，两种语言都要改。
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>MELTY LAB · Waltham 拼豆手作工作室</title>
+<meta name="description" content="MELTY LAB 是位于 Waltham Moody St 的拼豆手作工作室：221 色拼豆与工具，熨烫由店员完成，可在线预约座位。A perler bead studio in Waltham, MA.">
+<meta property="og:title" content="MELTY LAB · 拼豆手作工作室">
+<meta property="og:description" content="Waltham 的拼豆手作工作室，在线预约座位。A perler bead studio in Waltham, MA.">
+<meta property="og:type" content="website">
+<link rel="icon" href="logo.png">
+
+<script>
+/* ★★★ 常改的设置都在这里 ★★★ */
+window.SITE = {
+  // 预约页网址：粘贴你的预约链接（Google 的 /exec 网址或你的短链接）
+  bookingUrl: '',
+
+  // 营业时间：从周一到周日，一行一天，24 小时制，例如 '12:00 - 21:00'；休息的那天写 '休息'
+  hours: [
+    '12:00 - 21:00', // 周一 Mon
+    '12:00 - 21:00', // 周二 Tue
+    '12:00 - 21:00', // 周三 Wed
+    '12:00 - 21:00', // 周四 Thu
+    '12:00 - 21:00', // 周五 Fri
+    '12:00 - 21:00', // 周六 Sat
+    '12:00 - 21:00'  // 周日 Sun
+  ],
+
+  // 临时休息的日期（年-月-日），例如 ['2026-12-25', '2027-01-01']
+  closedDates: [],
+
+  // 社交媒体主页链接，留空就不显示，例如 'https://www.instagram.com/你的账号'
+  instagram: '',
+  xiaohongshu: ''
+};
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Noto+Serif+SC:wght@600;700&display=swap">
+<style>
+/* VOICE occasion, warm and calm: the front window of a small craft studio
+   IDEA the studio's own printed price card: blush panels, brown serif, scattered beads
+   PICTURE a full-bleed strip of studio photos, bead-art boards until photos are uploaded
+   COLOUR warm white ground, blush panels, brown ink and buttons, rose/peach/sage/lavender beads
+   TYPE Cormorant Garamond italic + Noto Serif SC for display, system sans for text
+   LAYOUT centred name and booking button over the photo strip; below, panels in two columns on a laptop, one on a phone */
+:root{color-scheme:light;--page:#FFFBF8;--sec:#F9EEEA;--card:#FFFFFF;--ink:#5B3D33;--head:#6E4638;--muted:#8A6C62;--line:#EEDCD5;--accent:#7A4E3E;--accent-deep:#57352A;--on-accent:#FFFFFF;--rose:#D8A39B;--peach:#EBC199;--sage:#AEB68F;--lavender:#C9C6DC;--blush:#F3D4CB;--tile2:#F6EBE4;--tile3:#F0EEF6;--peg:#E7D5CD;--band:#7A4E3E;--band-ink:#FFF7F3;--btn-ink:#57352A;--ph:clamp(240px,32vw,380px);--serif:'Cormorant Garamond','Noto Serif SC','Songti SC','STSong','SimSun',Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC','Helvetica Neue',Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--page:#1D1614;--sec:#2A201C;--card:#362A25;--ink:#EFE2DB;--head:#F7E7DF;--muted:#C2AA9F;--line:#4B3A33;--accent:#E5B7AA;--accent-deep:#A9796C;--on-accent:#2A1A14;--tile2:#31251F;--tile3:#2B2731;--peg:#4D3C35;--band:#3B2B25;--band-ink:#F7E7DF;--btn-ink:#3B2B25}}
+:root[data-theme=dark]{color-scheme:dark;--page:#1D1614;--sec:#2A201C;--card:#362A25;--ink:#EFE2DB;--head:#F7E7DF;--muted:#C2AA9F;--line:#4B3A33;--accent:#E5B7AA;--accent-deep:#A9796C;--on-accent:#2A1A14;--tile2:#31251F;--tile3:#2B2731;--peg:#4D3C35;--band:#3B2B25;--band-ink:#F7E7DF;--btn-ink:#3B2B25}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--page);z-index:30}
+html:not(.en) .en{display:none!important}
+html.en .zh{display:none!important}
+a{color:inherit}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:3px}
+.gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+.num{font-variant-numeric:lining-nums}
+
+/* 顶部导航 */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--page);background:color-mix(in srgb,var(--page) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.scrolled{border-bottom-color:var(--line)}
+.top-in{display:flex;align-items:center;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:9px;margin-right:auto;text-decoration:none;font-family:var(--serif);font-style:italic;font-weight:700;font-size:21px;letter-spacing:.08em;color:var(--head);white-space:nowrap}
+.logo{width:36px;height:36px;border-radius:50%;object-fit:cover;border:1px solid var(--line);background:var(--card)}
+.mark{display:grid;grid-template-columns:repeat(2,9px);gap:3px}
+.mark i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.logo+.mark{display:none}
+.nav{display:none;gap:24px;font-size:15px}
+.nav a{text-decoration:none;color:var(--ink)}
+.nav a:hover{color:var(--head);text-decoration:underline;text-underline-offset:6px}
+.lang{display:inline-flex;padding:3px;border-radius:999px;background:var(--sec)}
+.lang button{border:0;background:none;padding:5px 11px;border-radius:999px;font:600 13px/1.3 var(--sans);color:var(--muted);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.pill{display:inline-flex;align-items:center;padding:8px 16px;border-radius:999px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
+@media (min-width:800px){.nav{display:flex}.top-in{gap:20px}}
+@media (max-width:420px){.brand{font-size:18px;gap:7px}.logo{width:32px;height:32px}.lang button{padding:5px 9px}.pill{padding:7px 13px}.top-in{gap:9px}}
+
+/* 首屏 */
+.hero{position:relative;overflow:hidden;text-align:center;padding-block:clamp(34px,6vw,64px) clamp(26px,3.5vw,36px)}
+.hero h1{margin:0;font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(44px,12.5vw,116px);line-height:1;letter-spacing:.02em;white-space:nowrap;color:var(--head)}
+.kicker{margin:14px 0 0;font-family:var(--serif);font-weight:700;font-size:clamp(20px,4.6vw,27px);line-height:1.3;color:var(--head)}
+.lede{margin:12px auto 0;max-width:33em;font-size:16.5px}
+.ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 28px;border:0;border-radius:999px;background:var(--accent);color:var(--on-accent);box-shadow:0 4px 0 var(--accent-deep);font:700 19px/1.2 var(--serif);letter-spacing:.06em;text-decoration:none;cursor:pointer;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--accent-deep)}
+.btn.ghost{background:var(--card);color:var(--head);border:1.5px solid var(--line);box-shadow:none}
+.btn.light{background:var(--band-ink);color:var(--btn-ink);box-shadow:0 4px 0 rgba(0,0,0,.22)}
+.dot{position:absolute;border-radius:50%;background:var(--c);pointer-events:none}
+.d1{width:44px;height:44px;left:-12px;top:24px;--c:var(--rose)}
+.d2{width:12px;height:12px;left:4px;top:62%;--c:var(--peach)}
+.d3{width:32px;height:32px;right:-8px;top:66px;--c:var(--lavender)}
+.d4{width:12px;height:12px;right:6px;top:82%;--c:var(--sage)}
+@media (min-width:800px){.d1{left:max(8px,calc(50% - 500px));top:12px}.d2{left:max(10px,calc(50% - 470px));top:300px}.d3{right:max(8px,calc(50% - 500px));top:40px}.d4{right:max(10px,calc(50% - 455px));top:330px}}
+
+/* 照片轮播 */
+.gallery{padding-bottom:clamp(20px,4vw,40px)}
+.strip{position:relative;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,16px);padding:4px max(5vw,16px) 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;outline-offset:-4px}
+.strip::-webkit-scrollbar{display:none}
+.strip.fit{justify-content:center}
+.ph{flex:0 0 auto;margin:0;height:var(--ph);border-radius:20px;overflow:hidden;scroll-snap-align:start;background:var(--sec)}
+.ph.art{width:calc(var(--ph) * .8)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.ph svg{display:block;width:100%;height:100%}
+.ph .hole{fill:var(--tile)}
+.ph .peg{fill:var(--peg)}
+.ctl-in{display:flex;justify-content:flex-end;gap:10px;padding-top:6px}
+.round{width:44px;height:44px;padding:0;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--head);display:grid;place-items:center;cursor:pointer}
+.round svg{width:18px;height:18px}
+
+/* 内容板块 */
+.band{padding-block:clamp(8px,1.4vw,14px)}
+.card{background:var(--sec);border-radius:24px;padding:clamp(22px,3.4vw,38px)}
+.h2{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 16px;font-family:var(--serif);font-weight:700;font-size:clamp(27px,4.2vw,34px);line-height:1.2;color:var(--head)}
+.bullet{flex:0 0 auto;width:10px;height:10px;border-radius:50%;background:var(--c)}
+.sub{font-style:italic;font-weight:600;font-size:.62em;color:var(--muted)}
+.about{display:grid;gap:22px}
+.about p{margin:0 0 12px;max-width:38em}
+.facts{list-style:none;margin:0;padding:16px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-top:1px solid var(--line);text-align:center}
+.facts li{display:flex;flex-direction:column;align-items:center;gap:6px}
+.facts b{font-family:var(--serif);font-weight:700;font-size:clamp(42px,7vw,60px);line-height:.95;color:var(--head);font-variant-numeric:lining-nums}
+.facts span{font-size:14px;line-height:1.4;color:var(--ink)}
+@media (min-width:820px){.about{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:56px;align-items:center}.facts{grid-template-columns:1fr;gap:0;padding:0;border-top:0;text-align:left}.facts li{flex-direction:row;align-items:baseline;gap:16px;padding:14px 0;border-top:1px solid var(--line)}.facts li:first-child{border-top:0}.facts b{min-width:2.1ch;text-align:right}.facts span{font-size:15px}}
+.two{display:grid;gap:14px}
+@media (min-width:820px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.status{display:inline-flex;align-items:center;gap:9px;margin:0 0 12px;padding:6px 15px;border-radius:999px;background:var(--card);font-weight:600;font-size:15px;color:var(--head)}
+.status i{width:9px;height:9px;border-radius:50%;background:var(--c,var(--sage))}
+.hrs{width:100%;border-collapse:collapse;font-size:16px}
+.hrs td{padding:9px 2px;border-top:1px solid var(--line)}
+.hrs tr:first-child td{border-top:0}
+.hrs td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums lining-nums}
+.hrs tr.today td{font-weight:700;color:var(--head)}
+.hrs .tag{margin-left:8px;padding:2px 9px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:600;vertical-align:1px}
+.hrs .off{color:var(--muted)}
+.note{margin:14px 0 0;font-size:14px;line-height:1.6;color:var(--muted)}
+#contact{display:flex;flex-direction:column}
+#contact .note{margin-top:auto;padding-top:14px}
+.contact{margin:0}
+.contact .row{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:16px;padding:11px 0;border-top:1px solid var(--line)}
+.contact .row:first-child{border-top:0}
+.contact dt{padding-top:1px;font-size:14px;color:var(--muted)}
+.contact dd{margin:0;font-weight:600;color:var(--head);overflow-wrap:anywhere}
+.contact dd a{text-decoration:none;border-bottom:1.5px solid var(--blush)}
+.contact dd a.go{display:inline-block;margin-top:4px;border:0;font-size:14px;color:var(--accent)}
+.faq{display:grid;gap:18px}
+.faq-side p{margin:0 0 10px;max-width:24em}
+.faq-side a{font-weight:600;color:var(--head);text-decoration:none;border-bottom:1.5px solid var(--blush)}
+.faq-list{padding-block:clamp(8px,1.6vw,16px)}
+.qa+.qa{border-top:1px solid var(--line)}
+.qa summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;list-style:none;cursor:pointer;font-family:var(--serif);font-weight:700;font-size:20px;line-height:1.35;color:var(--head)}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";flex:0 0 auto;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--card);font:500 20px/1 var(--sans);color:var(--accent);transition:transform .2s}
+.qa[open] summary::after{transform:rotate(45deg)}
+.qa .a{padding:0 0 18px}
+.qa .a p{margin:0;max-width:40em}
+@media (min-width:820px){.faq{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px;align-items:start}.faq-side{position:sticky;top:110px;padding-top:24px}}
+
+/* 结尾预约 */
+.cta-band{margin-top:clamp(26px,4vw,44px);padding-block:clamp(46px,7vw,84px);background:var(--band);color:var(--band-ink);text-align:center}
+.strand{display:flex;justify-content:center;gap:10px;margin-bottom:18px}
+.strand i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.cta-band h2{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(29px,5vw,46px);line-height:1.2}
+.cta-band p{margin:10px auto 26px;max-width:30em;opacity:.9}
+.foot{padding-block:28px calc(34px + env(safe-area-inset-bottom,0px));text-align:center;font-size:14px;color:var(--muted)}
+.foot p{margin:4px 0}
+.f-name{font-family:var(--serif);font-style:italic;font-weight:700;font-size:21px;letter-spacing:.08em;color:var(--head)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.qa summary::after{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top gut" id="topbar">
+  <div class="wrap top-in">
+    <a class="brand" href="#top" aria-label="MELTY LAB">
+      <img class="logo" src="logo.png" alt="" onerror="this.remove()">
+      <span class="mark" aria-hidden="true"><i style="--c:var(--rose)"></i><i style="--c:var(--lavender)"></i><i style="--c:var(--peach)"></i><i style="--c:var(--sage)"></i></span>
+      MELTY LAB
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#about"><span class="zh">关于我们</span><span class="en">About</span></a>
+      <a href="#hours"><span class="zh">营业时间</span><span class="en">Hours</span></a>
+      <a href="#faq"><span class="zh">常见问题</span><span class="en">FAQ</span></a>
+      <a href="#contact"><span class="zh">联系我们</span><span class="en">Contact</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / 语言">
+      <button type="button" data-setlang="zh" aria-pressed="true">中文</button>
+      <button type="button" data-setlang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="pill" data-book href="#contact"><span class="zh">预约</span><span class="en">Book</span></a>
+  </div>
+</header>
+
+<main>
+  <section class="hero gut" id="top">
+    <i class="dot d1" aria-hidden="true"></i><i class="dot d2" aria-hidden="true"></i><i class="dot d3" aria-hidden="true"></i><i class="dot d4" aria-hidden="true"></i>
+    <div class="wrap">
+      <h1>MELTY LAB</h1>
+      <p class="kicker"><span class="zh">Waltham 的拼豆手作工作室</span><span class="en">A perler bead studio in Waltham</span></p>
+      <p class="lede"><span class="zh">221 色拼豆和全套工具都备好了。挑一个喜欢的图案，一颗一颗拼出来，熨烫交给店员。</span><span class="en">All 221 bead colors and every tool are ready for you. Pick a pattern, place it bead by bead, and leave the ironing to our staff.</span></p>
+      <div class="ctas">
+        <a class="btn" data-book href="#contact"><span class="zh">在线预约</span><span class="en">Book a seat</span></a>
+        <a class="btn ghost" href="#hours"><span class="zh">营业时间</span><span class="en">Opening hours</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery" aria-label="照片 Photos">
+    <div class="strip" id="strip" tabindex="0"></div>
+    <div class="gut"><div class="wrap ctl-in" id="ctl">
+      <button class="round" id="prev" type="button" aria-label="上一张 Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="round" id="next" type="button" aria-label="下一张 Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div></div>
+  </section>
+
+  <section class="band gut" id="about">
+    <div class="wrap card about">
+      <div>
+        <h2 class="h2"><i class="bullet" style="--c:var(--rose)"></i><span class="zh">关于我们</span><span class="en">About us</span><em class="sub zh">About us</em></h2>
+        <p class="zh">MELTY LAB 在 Waltham 的 Moody St，是一间可以坐下来、慢慢拼豆的手作小店。</p>
+        <p class="zh">不用自己准备任何东西：221 色拼豆、拼豆板和工具店里都有。挑好图案，一颗一颗拼出来，拼完交给店员熨烫，就能把作品带回家。第一次来也不用担心，三小时套餐留足了时间，可以慢慢选图、慢慢拼。</p>
+        <p class="en">MELTY LAB is a bead studio on Moody St in Waltham, a place to sit down and make something with your hands.</p>
+        <p class="en">You don't need to bring anything. All 221 bead colors, pegboards and tools are here. Pick a pattern, place it bead by bead, and hand it to our staff for ironing when you're done, then take it home. First time? The 3-hour package gives you plenty of time to choose a pattern and work at your own pace.</p>
+      </div>
+      <ul class="facts">
+        <li><b>221</b><span><span class="zh">色拼豆</span><span class="en">bead colors</span></span></li>
+        <li><b>4</b><span><span class="zh">种玩法</span><span class="en">ways to play</span></span></li>
+        <li><b>7</b><span><span class="zh">天作品寄存</span><span class="en">days to finish later</span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band gut" id="visit">
+    <div class="wrap two">
+      <div class="card" id="hours">
+        <h2 class="h2"><i class="bullet" style="--c:var(--peach)"></i><span class="zh">营业时间</span><span class="en">Opening hours</span><em class="sub zh">Hours</em></h2>
+        <p class="status" id="status"><i></i><span></span></p>
+        <table class="hrs"><tbody id="hrs"></tbody></table>
+        <p class="note" id="closedSoon" hidden></p>
+        <p class="note"><span class="zh">营业时间以本页和谷歌地图为准，节假日可能调整。</span><span class="en">Our website and Google Maps show our current hours. Holiday hours may change.</span></p>
+      </div>
+      <div class="card" id="contact">
+        <h2 class="h2"><i class="bullet" style="--c:var(--sage)"></i><span class="zh">联系我们</span><span class="en">Visit &amp; contact</span><em class="sub zh">Contact</em></h2>
+        <dl class="contact">
+          <div class="row"><dt><span class="zh">地址</span><span class="en">Address</span></dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=MELTY+LAB+282+Moody+St+Waltham+MA+02453" target="_blank" rel="noopener">282 Moody St<br>Waltham, MA 02453</a><br><a class="go" href="https://www.google.com/maps/search/?api=1&amp;query=MELTY+LAB+282+Moody+St+Waltham+MA+02453" target="_blank" rel="noopener"><span class="zh">在地图中打开 →</span><span class="en">Open in Google Maps →</span></a></dd></div>
+          <div class="row"><dt><span class="zh">楼层</span><span class="en">Floor</span></dt><dd><span class="zh">3 楼 · Suite 308</span><span class="en">3rd floor · Suite 308</span></dd></div>
+          <div class="row"><dt><span class="zh">电话</span><span class="en">Phone</span></dt><dd><a href="tel:+16173190474">(617) 319-0474</a></dd></div>
+          <div class="row"><dt><span class="zh">邮箱</span><span class="en">Email</span></dt><dd><a href="mailto:meltylabwaltham@gmail.com">meltylabwaltham@<wbr>gmail.com</a></dd></div>
+          <div class="row" id="rowIg" hidden><dt>Instagram</dt><dd><a href="#" target="_blank" rel="noopener"></a></dd></div>
+          <div class="row" id="rowXhs" hidden><dt><span class="zh">小红书</span><span class="en">RedNote</span></dt><dd><a href="#" target="_blank" rel="noopener"></a></dd></div>
+          <div class="row"><dt><span class="zh">预约</span><span class="en">Booking</span></dt><dd><a data-book href="#contact"><span class="zh">在线预约座位 →</span><span class="en">Book a seat online →</span></a></dd></div>
+        </dl>
+        <p class="note"><span class="zh">未满 14 岁请先私信或打电话咨询；超过 8 人的团体请先联系我们。</span><span class="en">Under 14? Please message or call us before booking. Groups of more than 8, please contact us first.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band gut" id="faq">
+    <div class="wrap faq">
+      <div class="faq-side">
+        <h2 class="h2"><i class="bullet" style="--c:var(--lavender)"></i><span class="zh">常见问题</span><span class="en">FAQ</span><em class="sub zh">FAQ</em></h2>
+        <p class="zh">没找到答案？直接打电话或发邮件问我们。</p>
+        <p class="en">Didn't find your answer? Call or email us.</p>
+        <p><a href="tel:+16173190474">(617) 319-0474</a><br><a href="mailto:meltylabwaltham@gmail.com">meltylabwaltham@<wbr>gmail.com</a></p>
+      </div>
+      <div class="card faq-list">
+        <details class="qa" open>
+          <summary><span><span class="zh">需要提前预约吗？</span><span class="en">Do I need to book ahead?</span></span></summary>
+          <div class="a"><p class="zh">座位有限，建议提前在线预约，到店更有保障。没有预约的话，可以先打电话问问有没有空位。</p><p class="en">Seats are limited, so booking online is the surest way to get one. Without a booking, give us a call to check for open seats.</p></div>
+        </details>
+        <details class="qa">
+          <summary><span><span class="zh">怎么收费？</span><span class="en">How much does it cost?</span></span></summary>
+          <div class="a"><p class="zh">按时拼首小时 $15/人，之后每 30 分钟 $5；三小时套餐 $30/人；全天畅拼不限时，单人 $40–45、双人每人 $35–40；限板不限时按板子大小 $25–62/板。所有价格都含 221 色拼豆和工具，熨烫由店员完成。</p><p class="en">Hourly is $15 per person for the first hour, then $5 per 30 minutes. The 3-hour package is $30 per person. All-day has no time limit: $40–45 solo, or $35–40 each for two. Single boards are priced by size, $25–62 per board. Every price includes all 221 bead colors and tools, and our staff do the ironing.</p></div>
+        </details>
+        <details class="qa">
+          <summary><span><span class="zh">第一次拼豆可以吗？</span><span class="en">I've never done this. Is that OK?</span></span></summary>
+          <div class="a"><p class="zh">当然可以。推荐三小时套餐，时间充裕，可以慢慢选图、慢慢拼（按时拼 3 小时是 $35，套餐只要 $30）。</p><p class="en">Of course. We recommend the 3-hour package: plenty of time to choose a pattern and work at your own pace ($30, versus $35 for 3 hours at the hourly rate).</p></div>
+        </details>
+        <details class="qa">
+          <summary><span><span class="zh">可以带小朋友来吗？</span><span class="en">Can kids come?</span></span></summary>
+          <div class="a"><p class="zh">未满 14 岁的小朋友，请先私信或打电话咨询。</p><p class="en">For anyone under 14, please message or call us before booking.</p></div>
+        </details>
+        <details class="qa">
+          <summary><span><span class="zh">没拼完怎么办？</span><span class="en">What if I don't finish?</span></span></summary>
+          <div class="a"><p class="zh">选限板不限时的话，没拼完的板子可以寄存 7 天，回店续拼不另收费。按时拼和套餐可以在店里续时，超时每 30 分钟 $5。</p><p class="en">With a single board, we keep your unfinished board for 7 days and you can come back to finish it at no extra cost. On hourly or package plans you can stay longer for $5 per 30 minutes.</p></div>
+        </details>
+        <details class="qa">
+          <summary><span><span class="zh">怎么取消或改约？</span><span class="en">How do I cancel or change a booking?</span></span></summary>
+          <div class="a"><p class="zh">确认邮件里有取消链接，取消后重新约一个新时间就行。预约时没填邮箱的话，打电话给我们。</p><p class="en">Your confirmation email has a cancel link. Cancel there, then book a new time. If you didn't leave an email, just give us a call.</p></div>
+        </details>
+        <details class="qa">
+          <summary><span><span class="zh">团体或生日派对可以来吗？</span><span class="en">Groups and birthday parties?</span></span></summary>
+          <div class="a"><p class="zh">每次在线预约最多 8 人，人数更多请先联系我们。</p><p class="en">Online bookings are for up to 8 people. For larger groups, please contact us first.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band gut" id="book">
+    <div class="wrap">
+      <div class="strand" aria-hidden="true"><i style="--c:var(--rose)"></i><i style="--c:var(--peach)"></i><i style="--c:var(--sage)"></i><i style="--c:var(--lavender)"></i><i style="--c:var(--blush)"></i></div>
+      <h2><span class="zh">座位有限，建议提前预约</span><span class="en">Seats are limited. Book ahead.</span></h2>
+      <p><span class="zh">选好玩法、人数、日期和时间，一分钟就能约好。</span><span class="en">Choose a plan, party size, date and time. It takes about a minute.</span></p>
+      <a class="btn light" data-book href="#contact"><span class="zh">在线预约</span><span class="en">Book a seat</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot gut">
+  <div class="wrap">
+    <p class="f-name">MELTY LAB</p>
+    <p>282 Moody St, Suite 308 · Waltham, MA 02453</p>
+    <p>© <span id="yr">2026</span> MELTY LAB</p>
+  </div>
+</footer>
+
+<script>
+{
+  const S = window.SITE || {};
+  const root = document.documentElement;
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+  const reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const TZ = 'America/New_York';
+  const DAYS = { zh: ['周日', '周一', '周二', '周三', '周四', '周五', '周六'], en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] };
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  let lang = 'zh';
+
+  /* ---------- 预约和社交媒体链接 ---------- */
+  const bookUrl = String(S.bookingUrl || '').trim();
+  $$('[data-book]').forEach(a => { a.href = /^https?:\/\//i.test(bookUrl) ? bookUrl : '#contact'; });
+  [['instagram', '#rowIg'], ['xiaohongshu', '#rowXhs']].forEach(([key, id]) => {
+    const url = String(S[key] || '').trim();
+    const row = $(id);
+    if (!row || !/^https?:\/\//i.test(url)) return;
+    const a = row.querySelector('a');
+    a.href = url;
+    a.textContent = url.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '');
+    row.hidden = false;
+  });
+  $('#yr').textContent = String(new Date().getFullYear());
+
+  /* ---------- 营业时间 ---------- */
+  function parseRange(s) {
+    const m = String(s || '').match(/(\d{1,2})(?:[:：.](\d{2}))?\s*(?:-|–|—|~|～|至|到|to)\s*(\d{1,2})(?:[:：.](\d{2}))?/i);
+    if (!m) return null;
+    const o = Number(m[1]) * 60 + Number(m[2] || 0);
+    let c = Number(m[3]) * 60 + Number(m[4] || 0);
+    if (c <= o) c += 720;
+    return o < c && c <= 1440 ? { o, c } : null;
+  }
+  const hoursList = Array.isArray(S.hours) ? S.hours : [];
+  const week = [6, 0, 1, 2, 3, 4, 5].map(i => parseRange(hoursList[i])); // week[0] 是周日
+  const closed = new Set((Array.isArray(S.closedDates) ? S.closedDates : []).map(d => String(d).trim()));
+
+  function nyNow() {
+    const p = {};
+    new Intl.DateTimeFormat('en-US', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+      .formatToParts(new Date()).forEach(x => { p[x.type] = x.value; });
+    return { date: p.year + '-' + p.month + '-' + p.day, min: (Number(p.hour) % 24) * 60 + Number(p.minute) };
+  }
+  function ymd(date) { return String(date).split('-').map(Number); }
+  function addDays(date, n) { const [y, m, d] = ymd(date); return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10); }
+  function dow(date) { const [y, m, d] = ymd(date); return new Date(Date.UTC(y, m - 1, d)).getUTCDay(); }
+  function hoursOn(date) { return closed.has(date) ? null : week[dow(date)]; }
+  function fmt(min) {
+    if (lang === 'zh') return min === 1440 ? '24:00' : String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0');
+    const h = Math.floor(min / 60) % 24, m = min % 60;
+    return (h % 12 || 12) + (m ? ':' + String(m).padStart(2, '0') : '') + ' ' + (h < 12 ? 'AM' : 'PM');
+  }
+  function dateLabel(date) {
+    const [, m, d] = ymd(date);
+    return lang === 'zh' ? m + '月' + d + '日 ' + DAYS.zh[dow(date)] : DAYS.en[dow(date)].slice(0, 3) + ', ' + MON[m - 1] + ' ' + d;
+  }
+
+  function renderHours() {
+    const now = nyNow(), todayDow = dow(now.date), tb = $('#hrs');
+    tb.textContent = '';
+    [1, 2, 3, 4, 5, 6, 0].forEach(d => {
+      const r = week[d], tr = document.createElement('tr'), a = document.createElement('td'), b = document.createElement('td');
+      a.textContent = DAYS[lang][d];
+      if (d === todayDow) {
+        tr.className = 'today';
+        const tag = document.createElement('span');
+        tag.className = 'tag';
+        tag.textContent = lang === 'zh' ? '今天' : 'Today';
+        a.appendChild(tag);
+      }
+      b.textContent = r ? fmt(r.o) + ' – ' + fmt(r.c) : (lang === 'zh' ? '休息' : 'Closed');
+      if (!r) b.className = 'off';
+      tr.append(a, b);
+      tb.appendChild(tr);
+    });
+
+    const t = hoursOn(now.date);
+    let text, open = false;
+    if (t && now.min >= t.o && now.min < t.c) {
+      open = true;
+      text = lang === 'zh' ? '营业中 · ' + fmt(t.c) + ' 打烊' : 'Open now · until ' + fmt(t.c);
+    } else if (t && now.min < t.o) {
+      text = lang === 'zh' ? '今天 ' + fmt(t.o) + ' 开门' : 'Opens today at ' + fmt(t.o);
+    } else {
+      text = lang === 'zh' ? '暂停营业' : 'Temporarily closed';
+      for (let i = 1; i <= 30; i++) {
+        const d = addDays(now.date, i), h = hoursOn(d);
+        if (!h) continue;
+        const day = i === 1 ? (lang === 'zh' ? '明天' : 'tomorrow') : (i < 7 ? DAYS[lang][dow(d)] : dateLabel(d));
+        text = lang === 'zh' ? '已打烊 · ' + day + ' ' + fmt(h.o) + ' 开门' : 'Closed now · opens ' + day + ' at ' + fmt(h.o);
+        break;
+      }
+    }
+    const st = $('#status');
+    st.querySelector('span').textContent = text;
+    st.querySelector('i').style.setProperty('--c', open ? 'var(--sage)' : 'var(--rose)');
+
+    const end = addDays(now.date, 30);
+    const soon = Array.from(closed).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= now.date && d <= end).sort();
+    const cs = $('#closedSoon');
+    cs.hidden = !soon.length;
+    cs.textContent = soon.length ? (lang === 'zh' ? '近期休息：' + soon.map(dateLabel).join('、') : 'Closed on ' + soon.map(dateLabel).join('; ')) : '';
+  }
+
+  /* ---------- 语言 ---------- */
+  function pickLang() {
+    const q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+    if (q === 'en') return 'en';
+    if (q === 'zh' || q === 'cn') return 'zh';
+    try { const s = localStorage.getItem('meltyLang'); if (s === 'en' || s === 'zh') return s; } catch (e) { /* 忽略 */ }
+    return 'zh';
+  }
+  function setLang(l, save) {
+    lang = l === 'en' ? 'en' : 'zh';
+    root.classList.toggle('en', lang === 'en');
+    root.lang = lang === 'en' ? 'en' : 'zh-CN';
+    $$('[data-setlang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setlang === lang)));
+    document.title = lang === 'en' ? 'MELTY LAB · Perler bead studio in Waltham, MA' : 'MELTY LAB · Waltham 拼豆手作工作室';
+    renderHours();
+    if (save) { try { localStorage.setItem('meltyLang', lang); } catch (e) { /* 忽略 */ } }
+  }
+  $$('[data-setlang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.setlang, true)));
+
+  /* ---------- 照片轮播 ---------- */
+  const strip = $('#strip'), ctl = $('#ctl');
+  const PAL = { p: '#E3A39B', l: '#F2C6BF', w: '#FFF1EC', y: '#E7BC6A', v: '#B9B5D6', d: '#6E4638', k: '#E08F8A', r: '#D8A39B', o: '#EBC199', g: '#AEB68F', b: '#C9C6DC', c: '#D6AA7E', s: '#9F9BCB', t: '#CF8D86' };
+  const ART = [
+    { bg: 'var(--sec)', rows: ['.pp...pp.', 'plwp.pppp', 'plppppppp', 'ppppppppp', '.ppppppp.', '..ppppp..', '...ppp...', '....p....'] },
+    { bg: 'var(--tile3)', rows: ['.....y.....', '....yyy....', '....yyy....', 'yyyyyyyyyyy', '.yyyyyyyyy.', '..yyyyyyy..', '...yyyyy...', '..yyy.yyy..', '..yy...yy..', '.yy.....yy.'] },
+    { bg: 'var(--tile2)', rows: ['v.......v', 'vv.....vv', 'vvvvvvvvv', 'vvdvvvdvv', 'vvvvvvvvv', 'vvvvkvvvv', '.vvvvvvv.', '..vvvvv..'] },
+    { bg: 'var(--sec)', rows: ['...rrrrr...', '..rooooor..', '.rogggggor.', '.rogbbbgor.', 'rogb...bgor', 'rogb...bgor'] },
+    { bg: 'var(--tile3)', rows: ['..lll..', '.lllll.', 'lwlllsl', 'llsllll', 'lllllll', '.ccccc.', '..ccc..', '..ccc..', '...c...'] },
+    { bg: 'var(--tile2)', rows: ['.t.t.t.', '.ttttt.', 'ttttttt', 'ttttttt', '.ttttt.', '..ttt..', '...g...', 'g..g..g', '.g.g.g.', '..ggg..', '...g...'] }
+  ];
+  function artSVG(rows) {
+    const C = 13, R = 16, w = Math.max(...rows.map(r => r.length));
+    const ox = Math.floor((C - w) / 2), oy = Math.floor((R - rows.length) / 2);
+    let s = '<svg viewBox="0 0 ' + C + ' ' + R + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true">';
+    for (let y = 0; y < R; y++) {
+      for (let x = 0; x < C; x++) {
+        const col = PAL[(rows[y - oy] || '')[x - ox]];
+        const cx = x + 0.5, cy = y + 0.5;
+        s += col ? '<circle cx="' + cx + '" cy="' + cy + '" r=".44" fill="' + col + '"/><circle class="hole" cx="' + cx + '" cy="' + cy + '" r=".15"/>'
+                 : '<circle class="peg" cx="' + cx + '" cy="' + cy + '" r=".09"/>';
+      }
+    }
+    return s + '</svg>';
+  }
+  function skeleton() {
+    strip.textContent = '';
+    ART.forEach(a => {
+      const f = document.createElement('figure');
+      f.className = 'ph art';
+      f.style.setProperty('--tile', a.bg);
+      f.style.background = a.bg;
+      strip.appendChild(f);
+    });
+  }
+  function showArt() {
+    Array.from(strip.children).forEach((f, i) => { f.innerHTML = artSVG(ART[i % ART.length].rows); });
+    fitCheck();
+  }
+  const EXT = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG'];
+  function probe(i) {
+    return new Promise(resolve => {
+      let k = 0, done = false, timer = 0;
+      const img = new Image();
+      const finish = v => { if (done) return; done = true; clearTimeout(timer); resolve(v); };
+      timer = setTimeout(() => finish(null), 8000);
+      img.onload = () => finish(img.naturalWidth ? img : null);
+      img.onerror = () => { k += 1; if (k < EXT.length) img.src = 'photo' + i + '.' + EXT[k]; else finish(null); };
+      img.src = 'photo' + i + '.' + EXT[0];
+    });
+  }
+  function addPhoto(img, i) {
+    const f = document.createElement('figure');
+    f.className = 'ph photo';
+    const ratio = Math.min(2, Math.max(0.5, img.naturalWidth / img.naturalHeight));
+    f.style.width = 'calc(var(--ph) * ' + ratio.toFixed(3) + ')';
+    img.alt = 'MELTY LAB ' + (lang === 'zh' ? '照片 ' : 'photo ') + i;
+    img.decoding = 'async';
+    f.appendChild(img);
+    strip.appendChild(f);
+    fitCheck();
+  }
+  async function loadPhotos() {
+    let count = 0;
+    for (let i = 1; i <= 40; i++) {
+      const img = await probe(i);
+      if (!img) break;
+      if (count === 0) strip.textContent = '';
+      addPhoto(img, i);
+      count += 1;
+    }
+    if (!count) showArt();
+  }
+  function fitCheck() {
+    const fits = strip.scrollWidth <= strip.clientWidth + 8;
+    strip.classList.toggle('fit', fits);
+    ctl.style.visibility = fits ? 'hidden' : 'visible';
+  }
+  function step(dir) {
+    const items = Array.from(strip.children);
+    if (!items.length) return;
+    const pad = items[0].offsetLeft, x = strip.scrollLeft, max = strip.scrollWidth - strip.clientWidth;
+    let target;
+    if (dir > 0) {
+      const nxt = items.find(el => el.offsetLeft - pad > x + 4);
+      target = x >= max - 4 ? 0 : (nxt ? Math.min(nxt.offsetLeft - pad, max) : max);
+    } else {
+      const prv = items.filter(el => el.offsetLeft - pad < x - 4).pop();
+      target = x <= 4 ? max : (prv ? prv.offsetLeft - pad : 0);
+    }
+    strip.scrollTo({ left: target, behavior: reduce ? 'auto' : 'smooth' });
+  }
+  let paused = false, resumeT = 0, inView = true;
+  function hold(ms) { paused = true; clearTimeout(resumeT); resumeT = setTimeout(() => { paused = false; }, ms); }
+  strip.addEventListener('pointerdown', () => hold(7000));
+  strip.addEventListener('touchstart', () => hold(7000), { passive: true });
+  strip.addEventListener('wheel', () => hold(7000), { passive: true });
+  strip.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { paused = true; clearTimeout(resumeT); } });
+  strip.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hold(1500); });
+  strip.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); hold(7000); }
+  });
+  $('#prev').addEventListener('click', () => { step(-1); hold(7000); });
+  $('#next').addEventListener('click', () => { step(1); hold(7000); });
+  if ('IntersectionObserver' in window) {
+    const stripObserver = new IntersectionObserver(es => { inView = es[0].isIntersecting; });
+    stripObserver.observe(strip);
+  }
+  if (!reduce) {
+    setInterval(() => {
+      if (!paused && inView && !document.hidden && strip.scrollWidth > strip.clientWidth + 8) step(1);
+    }, 3200);
+  }
+  window.addEventListener('resize', fitCheck);
+
+  /* ---------- 顶部导航阴影 ---------- */
+  const bar = $('#topbar');
+  window.addEventListener('scroll', () => { bar.classList.toggle('scrolled', window.scrollY > 8); }, { passive: true });
+
+  /* ---------- 启动 ---------- */
+  skeleton();
+  setLang(pickLang(), false);
+  setInterval(renderHours, 60000);
+  loadPhotos();
+}
+</script>
+</body>
+</html>
